@@ -2021,6 +2021,11 @@ p {
   color: var(--text-primary);
 }
 
+.stat-value-vs {
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  white-space: nowrap;
+}
+
 .stat-card.is-placeholder .stat-value {
   color: #fde68a;
   font-family: var(--font-mono);

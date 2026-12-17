@@ -844,13 +844,13 @@
 
         <div class="stats-grid">
           <div class="stat-card glass-card reveal" style="--delay: 0ms">
-            <div class="stat-value text-gradient" data-count-to="48" data-count-suffix="%">48%</div>
-            <div class="stat-label">win rate vs base model on the general test set (roughly even)</div>
+            <div class="stat-value stat-value-vs text-gradient">53 vs 47</div>
+            <div class="stat-label">base vs ScamShield win rate (run 2) — gap shrank from 22 to 6 points</div>
           </div>
 
           <div class="stat-card glass-card reveal" style="--delay: 80ms">
             <div class="stat-value text-gradient">1,500</div>
-            <div class="stat-label">balanced multilingual training examples (40% scam · 40% safe · 20% suspicious)</div>
+            <div class="stat-label">multilingual training examples (scam, suspicious &amp; safe)</div>
           </div>
 
           <div class="stat-card glass-card reveal" style="--delay: 160ms">
@@ -871,7 +871,7 @@
             <h3>Honest result &amp; what's next</h3>
           </div>
           <p class="learned-text">
-            On AutoScientist's in-dataset evaluation, the base model was preferred (61 vs 39). The training charts showed why: the learning rate was very low (1e-5), so the loss barely dropped (≈1.45 → 1.22), and ~2,000 long general-purpose augmentation rows outweighed the short 5-line ScamShield answers. Next run: the clean 1,500-row dataset, a 10× higher learning rate (1e-4) and no augmentation.
+            Run 1 lost to the base model (61 vs 39) because the learning rate was too low and long augmentation rows outweighed my data. Run 2 fixed both: loss dropped from ~3.0 to ~0.6 and ScamShield now nearly matches the base model (47 vs 53). Next: a balanced v3 dataset and a verdict-accuracy evaluation.
           </p>
           <p class="learned-footnote">
             Measured, explained and improved openly, the Adaption way.
