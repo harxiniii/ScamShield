@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScamShield | Multilingual AI Protection Against Scam Messages</title>
+  <meta
+    name="description"
+    content="ScamShield is an open-weights AI model that reads SMS, WhatsApp and UPI messages in English, Hindi, Hinglish and Tamil, and warns you in your own language, in simple words."
+  />
+  <meta name="theme-color" content="#060b18" />
+  <meta property="og:title" content="ScamShield: Every scam message, caught before it hurts." />
+  <meta
+    property="og:description"
+    content="Open-weights multilingual AI protecting Indian phone users from SMS, WhatsApp and UPI scams in their own language."
+  />
+  <meta property="og:type" content="website" />
+
+  <!-- Inline SVG favicon (shield mark) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 40' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='4' y1='2' x2='32' y2='38' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%232dd4bf'/%3E%3Cstop offset='1' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M18 2L4 7.8v11.6c0 9.1 5.9 16.5 14 19.6 8.1-3.1 14-10.5 14-19.6V7.8L18 2Z' fill='%230b152b' stroke='url(%23g)' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M12.5 20.5l3.8 3.8 7.6-8.2' stroke='%2334d399' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Sora (display), Plus Jakarta Sans (body), Noto Sans Devanagari (Hindi), JetBrains Mono (data/scores) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!--
+    ScamShield static landing page.
+    Hugging Face link is live; Kaggle is currently marked as coming soon.
+  -->
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Ambient background layers (decorative) -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="ScamShield home">
+        <svg class="brand-shield" viewBox="0 0 36 40" width="32" height="36" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="brandShieldStroke" x1="4" y1="2" x2="32" y2="38" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#5eead4" />
+              <stop offset="55%" stop-color="#14b8a6" />
+              <stop offset="100%" stop-color="#34d399" />
+            </linearGradient>
+            <linearGradient id="brandShieldFill" x1="18" y1="3" x2="18" y2="37" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#0a162e" stop-opacity="0.92" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M18 2.5L4.5 8v11.3c0 8.8 5.7 16 13.5 18.9 7.8-2.9 13.5-10.1 13.5-18.9V8L18 2.5Z"
+            fill="url(#brandShieldFill)"
+            stroke="url(#brandShieldStroke)"
+            stroke-width="2.2"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M18 7.5L8.5 11.4v7.9c0 6.1 3.9 11.2 9.5 13.5 5.6-2.3 9.5-7.4 9.5-13.5v-7.9L18 7.5Z"
+            fill="none"
+            stroke="#5eead4"
+            stroke-opacity="0.25"
+            stroke-width="1"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M12.6 20.4l3.7 3.7 7.3-8"
+            fill="none"
+            stroke="#5eead4"
+            stroke-width="2.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span class="brand-text">Scam<span class="brand-accent">Shield</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation" id="primaryNav">
+        <a href="#problem">Problem</a>
+        <a href="#demo">Demo</a>
+        <a href="#catches">What it catches</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#results">Results</a>
+        <a href="#vision">Vision</a>
+        <a href="#demo" class="nav-cta">Try a message</a>
+      </nav>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primaryNav"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ==================== 1. HERO ==================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Open-weights AI for Indian phone users</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-title">
+            Every scam message,
+            <span class="text-gradient">caught before it hurts.</span>
+          </h1>
+
+          <p class="hero-sub">
+            ScamShield is an open-weights AI model that reads SMS, WhatsApp and UPI messages in English, Hindi, Hinglish and Tamil, and warns you in your own language, in simple words.
+          </p>
+
+          <div class="lang-strip" aria-label="Supported languages and channels">
+            <span class="lang-chip">English</span>
+            <span class="lang-chip" lang="hi">हिन्दी</span>
+            <span class="lang-chip">Hinglish</span>
+            <span class="lang-chip" lang="ta">Tamil / Romanized</span>
+            <span class="lang-divider" aria-hidden="true"></span>
+            <span class="channel-note">SMS · WhatsApp · UPI</span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#demo" class="btn btn-primary">
+              <span>See it in action</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+
+            <a
+              href="https://huggingface.co/harxinii/adaption_indian_sms_scam_detection"
+              class="btn btn-secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"></path>
+                <path d="M12 22V12"></path>
+                <path d="M21 7l-9 5-9-5"></path>
+              </svg>
+              <span>View on Hugging Face</span>
+            </a>
+
+            <a
+              href="https://github.com/harxiniii/ScamShield"
+              class="btn btn-ghost"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-1.05-.01-1.9-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05A9.34 9.34 0 0 1 12 6.96c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"></path>
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+
+          <div class="hero-trust-row" aria-label="Key safety colors">
+            <span class="trust-legend"><span class="legend-dot dot-safe" aria-hidden="true"></span>Safe alert</span>
+            <span class="trust-legend"><span class="legend-dot dot-suspicious" aria-hidden="true"></span>Suspicious</span>
+            <span class="trust-legend"><span class="legend-dot dot-scam" aria-hidden="true"></span>Scam warning</span>
+          </div>
+        </div>
+
+        <!-- Centerpiece Animated Phone Mockup -->
+        <div class="hero-visual">
+          <div class="phone-stage" id="heroPhoneStage" data-state="scam">
+            <div class="phone-aura" aria-hidden="true"></div>
+
+            <!-- Subtle floating corner badge -->
+            <div class="stage-pill stage-pill-top" aria-hidden="true">
+              <span class="stage-pill-dot"></span>
+              <span>Live preview · SMS protection</span>
+            </div>
+
+            <div class="phone-frame" role="img" aria-label="Animated phone preview showing ScamShield catching a Hinglish KYC scam SMS with a red warning card and verifying a genuine bank debit alert with a green safe badge.">
+              <div class="phone-notch" aria-hidden="true"></div>
+
+              <div class="phone-screen">
+                <!-- Status bar (generic, no telecom logos) -->
+                <div class="phone-statusbar" aria-hidden="true">
+                  <span class="phone-time">9:41</span>
+                  <div class="phone-status-icons">
+                    <span class="sig-bars">
+                      <i></i><i></i><i></i><i></i>
+                    </span>
+                    <span class="battery"><i></i></span>
+                  </div>
+                </div>
+
+                <!-- Messages app header -->
+                <div class="phone-appbar">
+                  <div class="sender-avatar" id="heroSenderAvatar" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                  </div>
+                  <div class="sender-meta">
+                    <div class="sender-name" id="heroSenderName">Unknown Sender</div>
+                    <div class="sender-sub" id="heroSenderSub">SMS · Just now</div>
+                  </div>
+                  <div class="shield-status" id="heroShieldBadge" title="ScamShield active">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 2 4 5.5v6c0 5.3 3.4 9.7 8 11.5 4.6-1.8 8-6.2 8-11.5v-6L12 2Z"></path>
+                      <path d="m9 12 2 2 4-4.5"></path>
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Chat body (two scenarios smoothly cycled by JS) -->
+                <div class="phone-chat" id="heroPhoneChat">
+                  <div class="chat-timestamp" id="heroChatTime">Today · 9:41 AM</div>
+
+                  <!-- Scenario 1: SCAM -->
+                  <div class="hero-scenario is-active" data-scenario="scam">
+                    <div class="sms-bubble" aria-hidden="false">
+                      <span class="sms-lang-tag">Hinglish SMS</span>
+                      <p>
+                        Aapka bank account aaj block ho jayega. KYC update karne ke liye link pe click karein:
+                        <span class="sms-link-fake">bit.ly/kyc-upd8</span>
+                      </p>
+                    </div>
+
+                    <div class="scanning-pill" aria-hidden="true">
+                      <span class="scan-spinner"></span>
+                      <span>ScamShield analyzing…</span>
+                    </div>
+
+                    <div class="shield-alert-card alert-scam">
+                      <div class="alert-card-head">
+                        <span class="alert-icon" aria-hidden="true">⚠️</span>
+                        <span class="alert-verdict">SCAM · Risk 94/100</span>
+                      </div>
+                      <div class="alert-meter" aria-hidden="true">
+                        <span class="alert-meter-fill" style="--fill: 94%"></span>
+                      </div>
+                      <p class="alert-message">
+                        Banks never ask you to update KYC through a link. Don't click. Call <strong>1930</strong>.
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Scenario 2: SAFE -->
+                  <div class="hero-scenario" data-scenario="safe">
+                    <div class="sms-bubble sms-bubble-bank">
+                      <span class="sms-lang-tag tag-safe">Your Bank</span>
+                      <p>
+                        A/c XX4521 debited by Rs 2,500.00 on 17-Dec via UPI to SWIGGY. Avl Bal Rs 18,240.
+                      </p>
+                    </div>
+
+                    <div class="scanning-pill" aria-hidden="true">
+                      <span class="scan-spinner"></span>
+                      <span>ScamShield analyzing…</span>
+                    </div>
+
+                    <div class="shield-alert-card alert-safe">
+                      <div class="alert-card-head">
+                        <span class="alert-icon" aria-hidden="true">✅</span>
+                        <span class="alert-verdict">SAFE: genuine transaction alert</span>
+                      </div>
+                      <div class="alert-meter" aria-hidden="true">
+                        <span class="alert-meter-fill" style="--fill: 5%"></span>
+                      </div>
+                      <p class="alert-message">
+                        No suspicious links, threats, or PIN requests. Low risk (<strong>5/100</strong>), no action needed.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Phone bottom input mock -->
+                <div class="phone-footer" aria-hidden="true">
+                  <div class="phone-footer-pill">Protected by ScamShield</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Subtle manual controls under phone -->
+            <div class="phone-controls" role="group" aria-label="Preview scenario controls">
+              <button type="button" class="phone-ctrl-btn is-active" data-preview="scam">
+                <span class="legend-dot dot-scam" aria-hidden="true"></span>
+                Scam alert
+              </button>
+              <button type="button" class="phone-ctrl-btn" data-preview="safe">
+                <span class="legend-dot dot-safe" aria-hidden="true"></span>
+                Safe alert
+              </button>
+              <button type="button" class="phone-ctrl-btn phone-ctrl-pause" id="heroPauseBtn" aria-pressed="false" aria-label="Pause phone animation">
+                <svg class="icon-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                  <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+                </svg>
+                <svg class="icon-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5v14l11-7-11-7Z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. THE PROBLEM ==================== -->
+    <section class="section section-alt" id="problem" aria-labelledby="problem-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">The Problem</span>
+          <h2 id="problem-title" class="section-title">
+            Why everyday phone users keep getting caught
+          </h2>
+          <p class="section-desc">
+            Most spam filters were built for English emails. Scams targeting Indian phones look completely different.
+          </p>
+        </div>
+
+        <div class="problem-grid">
+          <article class="glass-card problem-card reveal" style="--delay: 0ms">
+            <div class="problem-icon icon-teal" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 8l6 6"></path>
+                <path d="M4 14l6-6 2-3"></path>
+                <path d="M2 5h12"></path>
+                <path d="M7 2h1"></path>
+                <path d="m22 22-5-10-5 10"></path>
+                <path d="M14 18h6"></path>
+              </svg>
+            </div>
+            <h3>Scams speak your language</h3>
+            <p>
+              Most scam messages arrive in Hindi, Hinglish and regional languages, written to sound urgent, familiar, and trustworthy. English-only filters miss the warning signs.
+            </p>
+            <div class="problem-tags" aria-hidden="true">
+              <span>Hindi</span>
+              <span>Hinglish</span>
+              <span>Tamil</span>
+            </div>
+          </article>
+
+          <article class="glass-card problem-card reveal" style="--delay: 90ms">
+            <div class="problem-icon icon-amber" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3>The most vulnerable are targeted</h3>
+            <p>
+              Elderly parents and first-time smartphone users are singled out with threats of blocked accounts or fake emergencies, leaving little time to double check before tapping.
+            </p>
+            <div class="problem-tags" aria-hidden="true">
+              <span>Elderly</span>
+              <span>First-time users</span>
+            </div>
+          </article>
+
+          <article class="glass-card problem-card reveal" style="--delay: 180ms">
+            <div class="problem-icon icon-scam" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                <path d="M3 3v5h5"></path>
+                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+                <path d="M16 16h5v5"></path>
+              </svg>
+            </div>
+            <h3>Scams keep changing</h3>
+            <p>
+              Every week brings a new playbook: digital arrest threats, QR 'receive money' tricks, and fake job tasks. Static keyword lists cannot keep up with how fast scripts evolve.
+            </p>
+            <div class="problem-tags" aria-hidden="true">
+              <span>Digital arrest</span>
+              <span>QR tricks</span>
+              <span>Fake jobs</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. INTERACTIVE DEMO ==================== -->
+    <section class="section" id="demo" aria-labelledby="demo-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Interactive Demo</span>
+          <h2 id="demo-title" class="section-title">Try a message</h2>
+          <p class="section-desc">
+            Click any message below to watch how ScamShield reads it and replies clearly in the same language.
+          </p>
+          <div class="honest-badge" role="note">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 16v-4"></path>
+              <path d="M12 8h.01"></path>
+            </svg>
+            <span>Example outputs from ScamShield</span>
+          </div>
+        </div>
+
+        <!-- 6 Clickable message chips -->
+        <div class="demo-chips" role="group" aria-label="Sample messages to test">
+          <button type="button" class="demo-chip is-active" data-demo-id="digital-arrest" aria-pressed="true">
+            <span class="chip-dot dot-scam" aria-hidden="true"></span>
+            <span class="chip-lang">Hinglish</span>
+            <span class="chip-label">Digital arrest</span>
+          </button>
+          <button type="button" class="demo-chip" data-demo-id="tamil-kyc" aria-pressed="false">
+            <span class="chip-dot dot-scam" aria-hidden="true"></span>
+            <span class="chip-lang">Romanized Tamil</span>
+            <span class="chip-label">Fake KYC</span>
+          </button>
+          <button type="button" class="demo-chip" data-demo-id="qr-trick" aria-pressed="false">
+            <span class="chip-dot dot-scam" aria-hidden="true"></span>
+            <span class="chip-lang">English</span>
+            <span class="chip-label">QR trick</span>
+          </button>
+          <button type="button" class="demo-chip" data-demo-id="family-impersonation" aria-pressed="false">
+            <span class="chip-dot dot-scam" aria-hidden="true"></span>
+            <span class="chip-lang">Hinglish</span>
+            <span class="chip-label">Family impersonation</span>
+          </button>
+          <button type="button" class="demo-chip" data-demo-id="bank-alert" aria-pressed="false">
+            <span class="chip-dot dot-safe" aria-hidden="true"></span>
+            <span class="chip-lang">English</span>
+            <span class="chip-label">Genuine bank alert</span>
+          </button>
+          <button type="button" class="demo-chip" data-demo-id="hindi-otp" aria-pressed="false">
+            <span class="chip-dot dot-safe" aria-hidden="true"></span>
+            <span class="chip-lang" lang="hi">Hindi</span>
+            <span class="chip-label">Requested OTP</span>
+          </button>
+          <button type="button" class="demo-chip" data-demo-id="job-offer" aria-pressed="false">
+            <span class="chip-dot dot-suspicious" aria-hidden="true"></span>
+            <span class="chip-lang">English</span>
+            <span class="chip-label">Unknown job offer</span>
+          </button>
+        </div>
+
+        <!-- Chat + Structured Analysis Box -->
+        <div class="demo-console glass-card reveal" id="demoConsole" data-level="scam">
+          <div class="demo-console-bar">
+            <div class="console-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="console-title">
+              <span class="console-shield-dot" aria-hidden="true"></span>
+              <span>ScamShield Analyzer · Example Preview</span>
+            </div>
+            <div class="console-actions">
+              <button type="button" class="console-action-btn" id="demoTranslateBtn" hidden aria-pressed="false">
+                Show in English
+              </button>
+              <button type="button" class="console-action-btn" id="demoReplayBtn" aria-label="Replay typing animation">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                </svg>
+                <span>Replay</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="demo-body">
+            <!-- Incoming Message Column -->
+            <div class="demo-input-pane">
+              <div class="pane-label">
+                <span>Incoming message</span>
+                <span class="pane-badge" id="demoLangBadge">Hinglish</span>
+              </div>
+              <div class="chat-thread">
+                <div class="incoming-meta" id="demoSenderMeta">Unknown caller / SMS</div>
+                <div class="incoming-bubble">
+                  <p id="demoMessageText"></p>
+                  <span class="typing-caret" id="demoInputCaret" aria-hidden="true"></span>
+                </div>
+                <div class="demo-status-row" id="demoStatusRow" aria-live="polite">
+                  <span class="status-spinner" aria-hidden="true"></span>
+                  <span id="demoStatusText">Ready. Choose a message above</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Structured Output Column -->
+            <div class="demo-output-pane" aria-live="polite">
+              <div class="pane-label">
+                <span>ScamShield answer</span>
+                <span class="pane-badge pane-badge-soft" id="demoOutputLangBadge">Response in Hinglish</span>
+              </div>
+
+              <div class="output-card" id="demoOutputCard">
+                <div class="output-top">
+                  <div class="verdict-block">
+                    <span class="field-label">Verdict</span>
+                    <div class="verdict-pill" id="demoVerdictPill">...</div>
+                  </div>
+                  <div class="risk-block">
+                    <div class="risk-header">
+                      <span class="field-label">Risk</span>
+                      <span class="risk-score"><strong id="demoRiskNum">0</strong><span>/100</span></span>
+                    </div>
+                    <div class="risk-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Scam risk score" id="demoRiskBarWrap">
+                      <div class="risk-meter-fill" id="demoRiskFill"></div>
+                    </div>
+                    <div class="risk-scale" aria-hidden="true">
+                      <span>Safe</span>
+                      <span>Suspicious</span>
+                      <span>Scam</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="output-rows">
+                  <div class="output-row">
+                    <span class="field-label">Scam type</span>
+                    <p class="field-value field-strong" id="demoScamType"></p>
+                  </div>
+
+                  <div class="output-row">
+                    <span class="field-label">Red flags</span>
+                    <ul class="red-flags-list" id="demoRedFlags"></ul>
+                  </div>
+
+                  <div class="output-row output-action-box">
+                    <span class="field-label">What to do</span>
+                    <p class="field-value" id="demoWhatToDo"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. WHAT IT CATCHES ==================== -->
+    <section class="section section-alt" id="catches" aria-labelledby="catches-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">What It Catches</span>
+          <h2 id="catches-title" class="section-title">
+            14+ common scam patterns, and calm on real alerts
+          </h2>
+          <p class="section-desc">
+            Trained across everyday tricks targeting phones in India, while avoiding false alarms on genuine messages.
+          </p>
+        </div>
+
+        <!-- 4x4 balanced grid: 14 scam tiles + 1 double-wide calm green tile -->
+        <div class="catches-grid" role="list">
+          <div class="catch-tile reveal" role="listitem" style="--delay: 0ms">
+            <span class="tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <circle cx="9" cy="12" r="2.2"></circle>
+                <path d="M14 10h4M14 14h3"></path>
+              </svg>
+            </span>
+            <span class="tile-title">Fake KYC</span>
+          </div>
+
+          <div class="catch-tile reveal" role="listitem" style="--delay: 30ms">
+            <span class="tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                <circle cx="12" cy="16" r="1"></circle>
+              </svg>
+            </span>
+            <span class="tile-title">OTP/PIN requests</span>
+          </div>
+
+          <div class="catch-tile reveal" role="listitem" style="--delay: 60ms">
+            <span class="tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
+                <path d="M12 8v4M12 16h.01"></path>
+              </svg>
+            </span>
+            <span class="tile-title">Digital arrest</span>
+          </div>
+
+          <div class="catch-tile reveal" role="listitem" style="--delay: 90ms">
+            <span class="tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+                <path d="m3.3 7 8.7 5 8.7-5M12 22V12"></path>
+              </svg>
+            </span>
+            <span class="tile-title">Courier &amp; customs fees</span>
+          </div>
+
+          <div class="catch-tile reveal" role="listitem" style="--delay: 120ms">
+            <span class="tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"></path>
+                <circle cx="6.5" cy="16.5" r="2.5"></circle>
+                <circle cx="16.5" cy="16.5" r="2.5"></circle>
+              </svg>
+            </span>
+            <span class="tile-title">Traffic challan &amp; FASTag</span>
+          </div>
+
+          <div class="catch-tile reveal" role="listitem" style="--delay: 150ms">
+            <span class="tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </span>
+            <span class="tile-title">Electricity disconnection</span>
+          </div>
+
+          <div class="catch-tile reveal" role="listitem" style="--delay: 180ms">
+            <span class="tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              </svg>
+            </span>
+            <span class="tile-title">Part-time job tasks</span>
+          </div>
+
+          <div class="catch-tile reveal" role="listitem" style="--delay: 210ms">
+            <span class="tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                <polyline points="16 7 22 7 22 13"></polyline>
+              </svg>
+            </span>
+            <span class="tile-title">Investment tip groups</span>
+          </div>
+
+          <div class="catch-tile reveal" role="listitem" style="--delay: 240ms">
+            <span class="tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                <path d="M14 14h3v3h-3zM20 14v.01M20 20h.01M17 20h.01M14 20h.01"></path>
+              </svg>
+            </span>
+            <span class="tile-title">UPI collect &amp; QR tricks</span>
+          </div>
+
+          <div class="catch-tile reveal" role="listitem" style="--delay: 270ms">
+            <span class="tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path>
+              </svg>
+            </span>
+            <span class="tile-title">Fake customer care</span>
+          </div>
+
+          <div class="catch-tile reveal" role="listitem" style="--delay: 300ms">
+            <span class="tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </span>
+            <span class="tile-title">APK app links</span>
+          </div>
+
+          <div class="catch-tile reveal" role="listitem" style="--delay: 330ms">
+            <span class="tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                <circle cx="12" cy="12" r="2.5"></circle>
+                <path d="M6 12h.01M18 12h.01"></path>
+              </svg>
+            </span>
+            <span class="tile-title">Instant loan apps</span>
+          </div>
+
+          <div class="catch-tile reveal" role="listitem" style="--delay: 360ms">
+            <span class="tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 12v10H4V12"></path>
+                <path d="M2 7h20v5H2z"></path>
+                <path d="M12 22V7"></path>
+                <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7Z"></path>
+                <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7Z"></path>
+              </svg>
+            </span>
+            <span class="tile-title">Lottery &amp; prizes</span>
+          </div>
+
+          <div class="catch-tile reveal" role="listitem" style="--delay: 390ms">
+            <span class="tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z"></path>
+              </svg>
+            </span>
+            <span class="tile-title">Family impersonation</span>
+          </div>
+
+          <!-- Highlighted green calm tile (spans 2 columns on desktop for balanced 4x4 grid) -->
+          <div class="catch-tile catch-tile-safe reveal" role="listitem" style="--delay: 420ms">
+            <span class="tile-icon tile-icon-safe" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </span>
+            <div class="tile-safe-copy">
+              <span class="tile-title">…and it stays calm on genuine messages</span>
+              <span class="tile-sub">Real bank alerts, OTPs you asked for</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. HOW I BUILT IT ==================== -->
+    <section class="section" id="how-it-works" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">How I Built It</span>
+          <h2 id="how-title" class="section-title">
+            Built on Adaption, end to end
+          </h2>
+          <p class="section-desc">
+            A four-stage pipeline from multilingual scam examples to open weights anyone can inspect and run.
+          </p>
+        </div>
+
+        <ol class="pipeline" aria-label="Four-step ScamShield build pipeline">
+          <li class="pipeline-step glass-card reveal" style="--delay: 0ms; --step-index: 0">
+            <div class="step-top">
+              <span class="step-num">01</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M3 5v14a9 3 0 0 0 18 0V5"></path>
+                  <path d="M3 12a9 3 0 0 0 18 0"></path>
+                </svg>
+              </span>
+            </div>
+            <h3>Invent a Dataset</h3>
+            <p>1,500 multilingual training examples covering real-world Indian scam scripts and safe messages.</p>
+          </li>
+
+          <li class="pipeline-step glass-card reveal" style="--delay: 100ms; --step-index: 1">
+            <div class="step-top">
+              <span class="step-num">02</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v3M12 18v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M3 12h3M18 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"></path>
+                  <circle cx="12" cy="12" r="3.5"></circle>
+                </svg>
+              </span>
+            </div>
+            <h3>AutoScientist</h3>
+            <p>Automatically trained and optimized the model to score risk and explain red flags clearly.</p>
+          </li>
+
+          <li class="pipeline-step glass-card reveal" style="--delay: 200ms; --step-index: 2">
+            <div class="step-top">
+              <span class="step-num">03</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </span>
+            </div>
+            <h3>Visualize</h3>
+            <p>Analyzed data balance, scam types and languages to spot gaps before releasing.</p>
+          </li>
+
+          <li class="pipeline-step glass-card reveal" style="--delay: 300ms; --step-index: 3">
+            <div class="step-top">
+              <span class="step-num">04</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"></path>
+                  <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"></path>
+                  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+                  <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+                </svg>
+              </span>
+            </div>
+            <h3>Release</h3>
+            <p>Open weights published on Hugging Face &amp; Kaggle so anyone can test, audit, or build on it.</p>
+          </li>
+        </ol>
+
+        <div class="data-callout glass-card reveal" style="--delay: 320ms">
+          <div class="data-callout-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 16v-4"></path>
+              <path d="M12 8h.01"></path>
+            </svg>
+          </div>
+          <div class="data-callout-copy">
+            <span class="data-callout-label">Data iteration</span>
+            <p>
+              v1 looked fine row by row, but Adaption's Measure page showed it was almost all scam examples and English-only. I fixed the spec and regenerated a balanced v2 with English, Hindi and Tamil.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. RESULTS ==================== -->
+    <section class="section section-alt" id="results" aria-labelledby="results-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Results</span>
+          <h2 id="results-title" class="section-title">Evaluation snapshot</h2>
+          <p class="section-desc">
+            Key metrics and an honest look at this training run.
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card glass-card reveal" style="--delay: 0ms">
+            <div class="stat-value text-gradient" data-count-to="48" data-count-suffix="%">48%</div>
+            <div class="stat-label">win rate vs base model on the general test set (roughly even)</div>
+          </div>
+
+          <div class="stat-card glass-card reveal" style="--delay: 80ms">
+            <div class="stat-value text-gradient">1,500</div>
+            <div class="stat-label">balanced multilingual training examples (40% scam · 40% safe · 20% suspicious)</div>
+          </div>
+
+          <div class="stat-card glass-card reveal" style="--delay: 160ms">
+            <div class="stat-value text-gradient" data-count-to="5">5</div>
+            <div class="stat-label">languages &amp; scripts</div>
+          </div>
+
+          <div class="stat-card glass-card reveal" style="--delay: 240ms">
+            <div class="stat-value text-gradient" data-count-to="14" data-count-suffix="+">14+</div>
+            <div class="stat-label">scam types</div>
+          </div>
+        </div>
+
+        <!-- Honest Result & What's Next Card -->
+        <div class="learned-card glass-card reveal" style="--delay: 180ms">
+          <div class="learned-head">
+            <span class="learned-dot" aria-hidden="true"></span>
+            <h3>Honest result &amp; what's next</h3>
+          </div>
+          <p class="learned-text">
+            On AutoScientist's in-dataset evaluation, the base model was preferred (61 vs 39). The training charts showed why: the learning rate was very low (1e-5), so the loss barely dropped (≈1.45 → 1.22), and ~2,000 long general-purpose augmentation rows outweighed the short 5-line ScamShield answers. Next run: the clean 1,500-row dataset, a 10× higher learning rate (1e-4) and no augmentation.
+          </p>
+          <p class="learned-footnote">
+            Measured, explained and improved openly, the Adaption way.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. THE VISION ==================== -->
+    <section class="section" id="vision" aria-labelledby="vision-title">
+      <div class="container vision-grid">
+        <div class="vision-copy reveal">
+          <span class="section-eyebrow">The Vision · Zero Effort Protection</span>
+          <h2 id="vision-title" class="section-title">
+            Staying safe shouldn't need copy-paste.
+          </h2>
+          <p class="vision-lead">
+            Built for grandparents, first-time smartphone users, and everyone in between.
+          </p>
+          <p class="vision-lead">
+            Because the model is small and open, it can run on the phone itself. When a scam arrives, a warning pops up right next to it, automatically and privately. Your messages never leave the phone.
+          </p>
+
+          <div class="vision-pillars">
+            <span class="pillar-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+              Runs on the phone
+            </span>
+            <span class="pillar-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              Private by design
+            </span>
+            <span class="pillar-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              Automatic warnings
+            </span>
+          </div>
+
+          <h3 class="roadmap-heading">Roadmap</h3>
+          <ol class="roadmap">
+            <li class="roadmap-item">
+              <span class="roadmap-dot is-next" aria-hidden="true"></span>
+              <div>
+                <strong>Android app with automatic warnings</strong>
+                <span>On-device protection the moment an SMS or message arrives.</span>
+              </div>
+            </li>
+            <li class="roadmap-item">
+              <span class="roadmap-dot" aria-hidden="true"></span>
+              <div>
+                <strong>WhatsApp bot</strong>
+                <span>Forward a suspicious message or screenshot and get a plain reply.</span>
+              </div>
+            </li>
+            <li class="roadmap-item">
+              <span class="roadmap-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Voice warnings in local languages</strong>
+                <span>Spoken alerts for elderly users and people who prefer listening.</span>
+              </div>
+            </li>
+            <li class="roadmap-item">
+              <span class="roadmap-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Bank, telecom &amp; UPI integrations</strong>
+                <span>Catch threats earlier across the channels people already trust.</span>
+              </div>
+            </li>
+            <li class="roadmap-item">
+              <span class="roadmap-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Community reporting so it keeps learning new scams</strong>
+                <span>Privacy-preserving feedback loops to stay ahead of evolving scripts.</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Second Phone Mockup: Notification-style warning banner -->
+        <div class="vision-visual reveal" style="--delay: 140ms">
+          <div class="vision-phone-stage">
+            <div class="vision-aura" aria-hidden="true"></div>
+            <div class="phone-frame phone-frame-vision" role="img" aria-label="Phone mockup demonstrating a notification-style ScamShield warning banner popping up automatically over an incoming scam SMS without leaving the phone.">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="phone-screen phone-screen-vision">
+                <div class="phone-statusbar" aria-hidden="true">
+                  <span class="phone-time">11:18</span>
+                  <div class="phone-status-icons">
+                    <span class="sig-bars">
+                      <i></i><i></i><i></i><i></i>
+                    </span>
+                    <span class="battery"><i></i></span>
+                  </div>
+                </div>
+
+                <!-- Floating Notification-style ScamShield Banner -->
+                <div class="notif-banner" aria-hidden="false">
+                  <div class="notif-banner-top">
+                    <div class="notif-brand">
+                      <svg width="16" height="18" viewBox="0 0 36 40" aria-hidden="true">
+                        <path d="M18 2.5L4.5 8v11.3c0 8.8 5.7 16 13.5 18.9 7.8-2.9 13.5-10.1 13.5-18.9V8L18 2.5Z" fill="#2b0d17" stroke="#ff5c77" stroke-width="3" stroke-linejoin="round" />
+                        <path d="M18 13v8M18 26h.01" stroke="#ff6b81" stroke-width="3.2" stroke-linecap="round" />
+                      </svg>
+                      <span>ScamShield · On-device</span>
+                    </div>
+                    <span class="notif-time">now</span>
+                  </div>
+                  <div class="notif-title">⚠️ Possible Scam Detected · 92/100</div>
+                  <p class="notif-text">
+                    Fake KYC link spotted in Tamil SMS. Banks never send KYC links by text. Don't tap it.
+                  </p>
+                  <div class="notif-actions" aria-hidden="true">
+                    <span class="notif-btn notif-btn-danger">Block sender</span>
+                    <span class="notif-btn notif-btn-quiet">Call 1930</span>
+                  </div>
+                </div>
+
+                <!-- Background inbox peek -->
+                <div class="vision-inbox" aria-hidden="true">
+                  <div class="inbox-label">Messages</div>
+                  <div class="inbox-item inbox-item-flagged">
+                    <div class="inbox-item-head">
+                      <span>+91 ••••• ••412</span>
+                      <span>11:18</span>
+                    </div>
+                    <p>Unga account inniku block aagum. KYC update panna udane link click pannunga…</p>
+                  </div>
+                  <div class="inbox-item">
+                    <div class="inbox-item-head">
+                      <span>Your Bank</span>
+                      <span>10:02</span>
+                    </div>
+                    <p>A/c XX4521 credited by Rs 500.00 via UPI. Avl Bal Rs 20,740.</p>
+                  </div>
+                  <div class="inbox-item">
+                    <div class="inbox-item-head">
+                      <span>Amma</span>
+                      <span>09:15</span>
+                    </div>
+                    <p>Reached safely. Call me after lunch.</p>
+                  </div>
+                </div>
+
+                <div class="vision-privacy-bar" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                  <span>Messages never leave this phone</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 8. FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <!-- Prominent safety strip -->
+      <div class="safety-strip" role="alert">
+        <div class="safety-strip-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
+            <path d="M12 8v4M12 16h.01"></path>
+          </svg>
+        </div>
+        <p class="safety-strip-text">
+          Received a scam? Report at
+          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a>
+          or call
+          <a href="tel:1930" class="safety-number">1930</a>.
+        </p>
+      </div>
+
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Back to top">
+            <svg class="brand-shield" viewBox="0 0 36 40" width="28" height="32" aria-hidden="true" focusable="false">
+              <path
+                d="M18 2.5L4.5 8v11.3c0 8.8 5.7 16 13.5 18.9 7.8-2.9 13.5-10.1 13.5-18.9V8L18 2.5Z"
+                fill="rgba(20, 184, 166, 0.16)"
+                stroke="#2dd4bf"
+                stroke-width="2.2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M12.6 20.4l3.7 3.7 7.3-8"
+                fill="none"
+                stroke="#5eead4"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="brand-text">Scam<span class="brand-accent">Shield</span></span>
+          </a>
+          <p class="footer-tagline">Open-weights multilingual AI keeping Indian phone users safe.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Project links">
+          <a href="https://huggingface.co/harxinii/adaption_indian_sms_scam_detection" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+          <span class="footer-link-disabled" aria-disabled="true">Kaggle – coming soon</span>
+          <a href="https://github.com/harxiniii/ScamShield" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-credit">
+          Built by <strong>Harini Sankareswaran</strong> for the Adaptive Intelligence Challenge by Adaption × HackCulture, 2026.
+        </p>
+        <p class="footer-disclaimer">
+          ScamShield is a helper, not a guarantee. When in doubt, contact your bank directly.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Subtle toast for unreplaced placeholder links during preview -->
+  <div class="toast" id="siteToast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
