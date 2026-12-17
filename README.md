@@ -8,8 +8,8 @@ Built end to end on **[Adaption](https://adaptionlabs.ai)** for the **Adaptive I
 
 | | Link |
 |---|---|
-| 🌐 Website | https://harxiniii.github.io/ScamShield/ |
-| 🤗 Model (Hugging Face) | *Coming soon* |
+| 🌐 Website | https://scamshield-harini-sankareswaran.netlify.app/ |
+| 🤗 Model (Hugging Face) | https://huggingface.co/harxinii/adaption_indian_sms_scam_detection |
 | 📊 Model (Kaggle) | *Coming soon* |
 
 ---
@@ -97,7 +97,7 @@ Scam protection already exists in India. Telecom operators flag spam at the netw
 |---|---|---|
 | 1. Build the dataset | **Invent a Dataset** | Wrote a detailed specification and generated multilingual instruction examples, with no manual labelling |
 | 2. Measure & fix the data | **Measure / Visualize** | Found that v1 was imbalanced, rewrote the spec and regenerated a balanced **v2** (see below) |
-| 3. Train | **Tiny AutoScientist** | Instruction-tuned **Qwen3.5 2B**; AutoScientist searched for the configuration with the highest win rate |
+| 3. Train (×2) | **Tiny AutoScientist** | Instruction-tuned **Qwen3.5 2B**; diagnosed run 1 from its charts and fixed it in run 2 |
 | 4. Release | **Export** | Open weights published to Hugging Face and Kaggle |
 
 ---
@@ -128,6 +128,7 @@ and regenerated it as **v2** (`indian_sms_scam_detection`, **1,500 rows**).
 |---|---|---|
 | Rows | 1,000 | **1,500** |
 | Verdicts present | SCAM only | **SCAM · SUSPICIOUS · SAFE** ✅ |
+| Actual verdict split | ~100% SCAM | **76.5% SCAM · 15.9% SAFE · 7.6% SUSPICIOUS** (target was 40/40/20) |
 | Languages detected | English | **English · Hindi · Tamil** ✅ |
 | Avg prompt / completion length | 30 / 67 words | 22 / 41 words |
 | Diversity score | 0.20 | 0.21 |
@@ -135,46 +136,38 @@ and regenerated it as **v2** (`indian_sms_scam_detection`, **1,500 rows**).
 | Grade | C | C |
 | Percentile | 10.8 | 7.5 |
 
-**Honest note:** v2 fixed what mattered most for this task, the label balance and language coverage. Adaption's general-purpose quality score dipped slightly (6.9 → 6.1), most likely because about 40% of v2's answers are intentionally short SAFE verdicts (*"No action needed"*), which a general quality metric may rate lower. A future **v3** could add richer explanations to SAFE answers and push diversity higher.
+**Honest note:** v2 added SAFE and SUSPICIOUS examples and more languages, but Adaption followed my 40/40/20 target only partly, so v2 is still scam-heavy (76.5% SCAM). Adaption's general-purpose quality score dipped slightly (6.9 → 6.1), most likely because about 40% of v2's answers are intentionally short SAFE verdicts (*"No action needed"*), which a general quality metric may rate lower. A future **v3** could add richer explanations to SAFE answers and push diversity higher.
 
-<img width="1504" height="700" alt="quality-score" src="https://github.com/user-attachments/assets/5e352824-8083-48a2-9ff7-613ed3f05fac" />
-<img width="1504" height="700" alt="grade" src="https://github.com/user-attachments/assets/ed3fc866-26b8-4de0-a177-5350a19bd795" />
-<img width="1504" height="700" alt="percentile" src="https://github.com/user-attachments/assets/97c6ac4c-bad8-423e-ada9-9d160198fab5" />
-<img width="1504" height="700" alt="diversity-score" src="https://github.com/user-attachments/assets/17a2a9ba-c909-4d33-8787-433234badd42" />
-
-
-
-
+<p align="center">
+  <img src="v2_verdicts.png" width="460" alt="v2 dataset verdict split: 76.5% scam, 15.9% safe, 7.6% suspicious">
+  <br><em>v2 dataset verdict split (Adaption Measure)</em>
+</p>
 
 ---
 
 ## ⚙️ Training configuration
 
-Training used **Tiny AutoScientist** (models under 10B parameters), chosen deliberately so ScamShield is small enough to **run on a phone**. AutoScientist computed a starting recipe from the data, then searched for the configuration with the highest win rate against the base model.
+Training used **Tiny AutoScientist** (models under 10B parameters), chosen deliberately so ScamShield is small enough to **run on a phone**. AutoScientist computed a starting recipe from the data; I adjusted the epochs and learning rate for run 2 after diagnosing run 1.
 
-| Setting | Value |
-|---|---|
-| Training method | Supervised fine-tuning (instruction tuning) |
-| Base model | **Qwen/Qwen3.5-2B** |
-| Algorithm | **LoRA** |
-| Epochs | 5 |
-| Learning rate | 1e-5 |
-| Batch size | max |
-| LoRA rank (r) | 32 |
-| LoRA alpha | 64 |
-| LoRA dropout | 0 |
-| LoRA target modules | q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj |
-| LR scheduler | cosine (min LR ratio 0.1, 0.5 cycles) |
-| Warmup ratio | 0.05 |
-| Max grad norm | 1 |
-| Weight decay | 0.01 |
-| Evaluations during training | 5 |
-| Train on inputs | false (the model learns to write answers, not to copy messages) |
-| Data augmentation | +1,000 domain-expansion rows · +1,000 diversity-expansion rows (to keep general abilities while ScamShield data stays the core) |
-| Hardware | 1× NVIDIA H100 80GB |
+| Setting | Run 1 | **Run 2 (released)** |
+|---|---|---|
+| Training method | SFT (instruction tuning) | SFT (instruction tuning) |
+| Base model | Qwen/Qwen3.5-2B | **Qwen/Qwen3.5-2B** |
+| Algorithm | LoRA | **LoRA** |
+| Training data | 3,090 rows (v2 + augmentation) | **1,500 rows (v2 only)** |
+| Epochs | 5 | **3** |
+| Learning rate | 1e-5 | **1e-4** |
+| LoRA rank (r) | 32 | **11** |
+| LoRA alpha | 64 | **32** |
+| Warmup ratio | 0.05 | **0.03** |
+| LR scheduler | cosine | cosine |
+| Max grad norm | 1 | 1 |
+| Target modules | q, k, v, o, gate, up, down proj | q, k, v, o, gate, up, down proj |
+| Train on inputs | false | false |
+| Hardware | 1× NVIDIA H100 80GB | 1× NVIDIA H100 80GB |
 
 <details>
-<summary>Full AutoScientist config (JSON)</summary>
+<summary>Run 1 full AutoScientist config (JSON)</summary>
 
 ```json
 {
@@ -207,12 +200,31 @@ Training used **Tiny AutoScientist** (models under 10B parameters), chosen delib
 
 ## 📈 Results
 
-> 🚧 **Training in progress.** Results will be added here as soon as the AutoScientist run completes.
+### Two training runs: measure → diagnose → improve
 
-| Metric | Base model (Qwen3.5 2B) | ScamShield |
-|---|---|---|
-| AutoScientist win rate vs base | — | *coming soon* |
-| Correct verdicts on 8 hard test messages | *coming soon* | *coming soon* |
+| Run | Training data | Learning rate | Epochs | Training loss | Win rate on my dataset (base vs ScamShield) |
+|---|---|---|---|---|---|
+| Run 1 | v2 + ~2,000 general augmentation rows (3,090 train rows) | 1e-5 | 5 | ~1.45 → ~1.22 | 61 vs 39 |
+| **Run 2 (released)** | **clean v2, 1,500 rows, no augmentation** | **1e-4** | **3** | **~3.0 → ~0.6** | **53 vs 47** |
+
+### 🔍 What went wrong in run 1, and how run 2 fixed it
+1. **The learning rate was too low (1e-5).** Run 1's loss only fell from about 1.45 to 1.22, and validation loss barely moved, so the adapter hardly changed. → **Run 2 used 1e-4**, and its loss dropped steeply from about 3.0 to 0.6 (validation about 1.0 → 0.6).
+2. **The augmentation outweighed my data.** Run 1 mixed my 1,500 short answers (average **41 words**) with about 2,000 long general-purpose rows (average answer **362 words**). → **Run 2 trained on the clean ScamShield data only.**
+3. **Result:** the gap to the base model shrank from **22 points to 6**. ScamShield now **nearly matches** the base model on AutoScientist's judge, but doesn't beat it yet.
+
+### Why it doesn't beat the base model yet (honest view)
+- **The judge may favour longer answers.** ScamShield answers in a deliberately short 5-line format, while the base model writes longer, chattier replies.
+- **The data is still scam-heavy** (76.5% SCAM), which limits how well it learns SAFE and SUSPICIOUS cases.
+- **Next:** a properly balanced v3 dataset, plus a custom evaluation rubric that scores **verdict accuracy** rather than general answer preference.
+
+### 📊 Charts from Adaption
+
+| Run 1 | Run 2 (released) |
+|---|---|
+| <img src="run1_winrate.png" width="400" alt="Run 1 win rate: base 61 vs ScamShield 39"> | <img src="run2_winrate.png" width="400" alt="Run 2 win rate: base 53 vs ScamShield 47"> |
+| <em>Win rate: base 61 · ScamShield 39</em> | <em>Win rate: base 53 · ScamShield 47</em> |
+| <img src="run1_loss.png" width="400" alt="Run 1 loss: barely decreased"> | <img src="run2_loss.png" width="400" alt="Run 2 loss: dropped steeply"> |
+| <em>Loss ~1.45 → ~1.22 (barely learned)</em> | <em>Loss ~3.0 → ~0.6 (learned the format)</em> |
 
 ### Hard test messages
 These 8 messages were written separately and are used to compare the base model with ScamShield:
@@ -228,11 +240,10 @@ These 8 messages were written separately and are used to compare the base model 
 | 7 | Hindi | "आपका OTP 482913 है। यह 10 मिनट के लिए मान्य है। इसे किसी के साथ साझा न करें।" | 🟢 SAFE (requested OTP) |
 | 8 | English | "Hi, saw your profile. Are you interested in a work from home opportunity? Reply YES for details" | 🟡 SUSPICIOUS |
 
-<img width="1324" height="880" alt="win-rates" src="https://github.com/user-attachments/assets/8ff654b9-c21e-4c6b-b32b-bc082623f57f" />
-<img width="872" height="744" alt="train-eval-gradient-norm" src="https://github.com/user-attachments/assets/9803b223-b618-4ee9-81d2-fb3da74d955c" />
-<img width="872" height="748" alt="train-eval-learning-rate" src="https://github.com/user-attachments/assets/de28171f-4b00-4517-8c75-f7e9331167ba" />
-<img width="872" height="744" alt="train-eval-loss" src="https://github.com/user-attachments/assets/95f13f8e-73c2-4422-9ba8-10211296c968" />
-
+<img width="1324" height="880" alt="win-rates (1)" src="https://github.com/user-attachments/assets/e5417ff2-8d76-4751-8997-36cc11eafad8" />
+<img width="872" height="744" alt="train-eval-loss (1)" src="https://github.com/user-attachments/assets/d2cb2284-bf96-4d4f-ad01-6411d404286c" />
+<img width="872" height="744" alt="train-eval-learning-rate (1)" src="https://github.com/user-attachments/assets/e3b9deba-41ff-4b52-b42b-8f92ed205cac" />
+<img width="872" height="744" alt="train-eval-gradient-norm (1)" src="https://github.com/user-attachments/assets/2f5b77cf-d9a5-40b9-98ab-bae01bc041ff" />
 
 
 
@@ -241,21 +252,29 @@ These 8 messages were written separately and are used to compare the base model 
 
 ## 🚀 Usage
 
-```python
-from transformers import AutoTokenizer, AutoModelForCausalLM
+ScamShield is a **LoRA adapter** on top of `Qwen/Qwen3.5-2B`.
 
-model_id = "<hf-username>/ScamShield"  # link coming soon
-tokenizer = AutoTokenizer.from_pretrained(model_id)
-model = AutoModelForCausalLM.from_pretrained(model_id)
+```bash
+pip install torch transformers peft accelerate
+```
+
+```python
+from transformers import AutoModelForCausalLM, AutoTokenizer, pipeline
+from peft import PeftModel
+
+BASE = "Qwen/Qwen3.5-2B"
+ADAPTER = "harxinii/adaption_indian_sms_scam_detection"
+
+base = AutoModelForCausalLM.from_pretrained(BASE, dtype="auto", device_map="auto")
+model = PeftModel.from_pretrained(base, ADAPTER).merge_and_unload()  # merge LoRA for faster inference
+model.eval()
+tokenizer = AutoTokenizer.from_pretrained(BASE)
+
+pipe = pipeline("text-generation", model=model, tokenizer=tokenizer)
 
 message = "Unga account inniku block aagum. KYC update panna udane intha link click pannunga bit.ly/kyc-upd8"
-inputs = tokenizer.apply_chat_template(
-    [{"role": "user", "content": message}],
-    add_generation_prompt=True,
-    return_tensors="pt",
-)
-output = model.generate(inputs, max_new_tokens=200)
-print(tokenizer.decode(output[0][inputs.shape[-1]:], skip_special_tokens=True))
+out = pipe([{"role": "user", "content": message}], max_new_tokens=200)
+print(out[0]["generated_text"][-1]["content"])
 ```
 
 ---
@@ -283,6 +302,8 @@ Because the model is **small (2B) and open**, it can run on-device. Every messag
 - Trained on **synthetic** data; real-world scams change quickly, and accuracy on brand-new patterns may be lower.
 - Language coverage is currently English, Hinglish, Hindi and Tamil.
 - Risk scores are guidance, not certainty.
+- The released version nearly matches but does not yet outperform the base model on AutoScientist's in-dataset evaluation (47 vs 53).
+- The training data is scam-heavy (76.5% SCAM), so the model may over-flag genuine messages.
 - **ScamShield is a helper, not a guarantee.** When in doubt, contact your bank through its official app or number, or call India's national cybercrime helpline **1930**.
 
 ---
