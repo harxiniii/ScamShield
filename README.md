@@ -8,7 +8,7 @@ Built end to end on **[Adaption](https://adaptionlabs.ai)** for the **Adaptive I
 
 | | Link |
 |---|---|
-| 🌐 Website | https://scamshield-harini-sankareswaran.netlify.app/ |
+| 🌐 Website | https://scamshield-harini-sankar.netlify.app/ |
 | 🤗 Model (Hugging Face) | https://huggingface.co/harxinii/adaption_indian_sms_scam_detection |
 | 📊 Model (Kaggle) | *Coming soon* |
 
