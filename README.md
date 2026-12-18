@@ -213,7 +213,7 @@ Training used **Tiny AutoScientist** (models under 10B parameters), chosen delib
 3. **Result:** the gap to the base model shrank from **22 points to 6**. ScamShield now **nearly matches** the base model on AutoScientist's judge, but doesn't beat it yet.
 
 ### Why it doesn't beat the base model yet (honest view)
-- **The judge may favour longer answers.** ScamShield answers in a deliberately short 5-line format, while the base model writes longer, chattier replies.
+- **The answer format is very short** ScamShield answers in a deliberately short 5-line format, while the base model writes longer, chattier replies.
 - **The data is still scam-heavy** (76.5% SCAM), which limits how well it learns SAFE and SUSPICIOUS cases.
 - **Next:** a properly balanced v3 dataset, plus a custom evaluation rubric that scores **verdict accuracy** rather than general answer preference.
 
