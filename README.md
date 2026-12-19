@@ -8,9 +8,9 @@ Built end to end on **[Adaption](https://adaptionlabs.ai)** for the **Adaptive I
 
 | | Link |
 |---|---|
-| 🌐 Website | https://scamshield-harini-sankar.netlify.app/ |
+| 🌐 Website | https://scamshield-harini-sankareswaran.netlify.app/ |
 | 🤗 Model (Hugging Face) | https://huggingface.co/harxinii/adaption_indian_sms_scam_detection |
-| 📊 Model (Kaggle) | *Coming soon* |
+| 📊 Model (Kaggle) | https://www.kaggle.com/models/harinisankare26/scamshield-a-scam-guardian-for-every-indian-phone |
 
 ---
 
@@ -96,7 +96,7 @@ Scam protection already exists in India. Telecom operators flag spam at the netw
 | Step | Adaption tool | What I did |
 |---|---|---|
 | 1. Build the dataset | **Invent a Dataset** | Wrote a detailed specification and generated multilingual instruction examples, with no manual labelling |
-| 2. Measure & fix the data | **Measure / Visualize** | Found that v1 was imbalanced, rewrote the spec and regenerated a balanced **v2** (see below) |
+| 2. Measure & fix the data | **Measure / Visualize** | Found that v1 was imbalanced, rewrote the spec and regenerated **v2**; used Visualize to check verdicts by language (see below) |
 | 3. Train (×2) | **Tiny AutoScientist** | Instruction-tuned **Qwen3.5 2B**; diagnosed run 1 from its charts and fixed it in run 2 |
 | 4. Release | **Export** | Open weights published to Hugging Face and Kaggle |
 
@@ -142,6 +142,21 @@ and regenerated it as **v2** (`indian_sms_scam_detection`, **1,500 rows**).
   <img src="v2_verdicts.png" width="460" alt="v2 dataset verdict split: 76.5% scam, 15.9% safe, 7.6% suspicious">
   <br><em>v2 dataset verdict split (Adaption Measure)</em>
 </p>
+
+### 📊 Analysis with Adaption Visualize
+
+I used Adaption's **Visualize** tool to ask: *"Show the number of SCAM, SUSPICIOUS and SAFE verdicts for each language."*
+
+<p align="center">
+  <img src="visualize_language_verdicts.png" width="560" alt="Verdicts by inferred language">
+</p>
+
+What it showed (1,291 rows with a recognized verdict):
+- **English / Latin-script text dominates** (about 1,026 verdicts, around 79%). Hinglish and Romanized Tamil are counted here because they use English letters.
+- **Native scripts are a small share:** 144 Hindi (Devanagari) and 120 Tamil.
+- **SCAM is the most common verdict in every language** (954 SCAM, 229 SAFE, 108 SUSPICIOUS).
+
+**What this means for v3:** more SAFE and SUSPICIOUS examples, and more native Hindi and Tamil script, so the model learns genuine messages and every language equally well.
 
 ---
 
@@ -213,7 +228,7 @@ Training used **Tiny AutoScientist** (models under 10B parameters), chosen delib
 3. **Result:** the gap to the base model shrank from **22 points to 6**. ScamShield now **nearly matches** the base model on AutoScientist's judge, but doesn't beat it yet.
 
 ### Why it doesn't beat the base model yet (honest view)
-- **The answer format is very short** ScamShield answers in a deliberately short 5-line format, while the base model writes longer, chattier replies.
+- **The answer format is very short.** ScamShield answers in a deliberately short 5-line format, while the base model writes longer, chattier replies.
 - **The data is still scam-heavy** (76.5% SCAM), which limits how well it learns SAFE and SUSPICIOUS cases.
 - **Next:** a properly balanced v3 dataset, plus a custom evaluation rubric that scores **verdict accuracy** rather than general answer preference.
 
@@ -240,13 +255,7 @@ These 8 messages were written separately and are used to compare the base model 
 | 7 | Hindi | "आपका OTP 482913 है। यह 10 मिनट के लिए मान्य है। इसे किसी के साथ साझा न करें।" | 🟢 SAFE (requested OTP) |
 | 8 | English | "Hi, saw your profile. Are you interested in a work from home opportunity? Reply YES for details" | 🟡 SUSPICIOUS |
 
-<img width="1324" height="880" alt="win-rates (1)" src="https://github.com/user-attachments/assets/e5417ff2-8d76-4751-8997-36cc11eafad8" />
-<img width="872" height="744" alt="train-eval-loss (1)" src="https://github.com/user-attachments/assets/d2cb2284-bf96-4d4f-ad01-6411d404286c" />
-<img width="872" height="744" alt="train-eval-learning-rate (1)" src="https://github.com/user-attachments/assets/e3b9deba-41ff-4b52-b42b-8f92ed205cac" />
-<img width="872" height="744" alt="train-eval-gradient-norm (1)" src="https://github.com/user-attachments/assets/2f5b77cf-d9a5-40b9-98ab-bae01bc041ff" />
-
-
-
+<!-- Screenshots: add AutoScientist results page (win rate, loss curve) here -->
 
 ---
 
