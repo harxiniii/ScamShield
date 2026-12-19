@@ -242,7 +242,7 @@ Training used **Tiny AutoScientist** (models under 10B parameters), chosen delib
 | <em>Loss ~1.45 → ~1.22 (barely learned)</em> | <em>Loss ~3.0 → ~0.6 (learned the format)</em> |
 
 ### Hard test messages
-These 8 messages were written separately and are used to compare the base model with ScamShield:
+A set of 8 hard test messages I wrote separately, covering every language and all three verdicts. I haven't run the full comparison on these yet; it's the next evaluation step.
 
 | # | Language | Message (shortened) | Expected |
 |---|---|---|---|
